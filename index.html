@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AJUNI.EXE 🎂</title>
+<style>
+* {box-sizing:border-box}
+body {
+  margin:0; min-height:100vh;
+  background:linear-gradient(135deg,#160c27,#42204e,#8b376b);
+  color:white; font-family:Arial,sans-serif;
+  display:flex; justify-content:center; align-items:center;
+  text-align:center; padding:20px;
+}
+.card {
+  max-width:470px; width:100%;
+  background:#ffffff13; border:1px solid #ffffff35;
+  border-radius:25px; padding:32px 24px;
+  backdrop-filter:blur(12px);
+  box-shadow:0 15px 60px #0005;
+}
+h1 {font-size:38px;margin:12px 0}
+p {line-height:1.7;color:#f5dced}
+button {
+  background:#ff72ad;color:#32112c;
+  border:0;border-radius:30px;padding:14px 23px;
+  font-weight:bold;font-size:15px;
+  cursor:pointer;margin:9px;transition:.2s;
+}
+button:hover {transform:scale(1.06)}
+#result {font-size:17px;min-height:65px;margin:20px 0}
+.hidden {display:none}
+.emoji {font-size:55px}
+small {color:#e6b9d9}
+canvas {position:fixed;inset:0;pointer-events:none}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+
+<div class="card">
+  <div class="emoji">💀</div>
+  <small>AJUNI.EXE // VERSION 2026</small>
+  <h1>HAPPY BIRTHDAY!</h1>
+  <p id="intro">
+    Initializing birthday protocol...<br>
+    Subject identified: AJUNI.<br>
+    Warning: excessive levels of nonsense detected.
+  </p>
+
+  <button onclick="scan()">RUN PERSONALITY SCAN</button>
+  <div id="result"></div>
+
+  <button onclick="gift()">CLAIM YOUR GIFT 🎁</button>
+
+  <div id="final" class="hidden">
+    <div class="emoji">🎂❤️</div>
+    <h2>HAPPY BIRTHDAY, AJUNI!</h2>
+    <p>
+      Jokes aside, I'm genuinely lucky to have you
+      in my life. You're basically the sister I never
+      ordered but somehow got anyway. 😭
+      <br><br>
+      Thank you for being you. Keep being chaotic,
+      keep annoying everyone, and never change.
+      <br><br>
+      Wishing you the happiest birthday.
+      You deserve all the happiness in the world. ❤️
+    </p>
+    <h2>LOVE YOU, IDIOT. 🫶</h2>
+  </div>
+  <small>Made with questionable coding skills & lots of love.</small>
+</div>
+
+<script>
+const roasts = [
+ "Personality scan: 2% logic, 98% yapping. 💀",
+ "Warning: Main character syndrome detected.",
+ "IQ test loading... server crashed. 😭",
+ "Official diagnosis: Certified headache.",
+ "Beauty detected. Common sense not found.",
+ "System cannot process this much drama."
+];
+
+function scan() {
+ const r = roasts[Math.floor(Math.random()*roasts.length)];
+ document.getElementById("result").innerText = r;
+}
+
+function gift() {
+ document.getElementById("final").classList.remove("hidden");
+ document.getElementById("intro").innerText =
+ "SURPRISE UNLOCKED. Birthday protocol successful.";
+ document.getElementById("result").innerText =
+ "Gift successfully delivered. 🎁";
+ burst();
+}
+
+const canvas=document.getElementById("confetti");
+const ctx=canvas.getContext("2d");
+let pieces=[];
+
+function burst(){
+ canvas.width=innerWidth;
+ canvas.height=innerHeight;
+ pieces=Array.from({length:160},()=>({
+  x:Math.random()*canvas.width,
+  y:-Math.random()*canvas.height,
+  s:Math.random()*7+3,
+  v:Math.random()*4+2,
+  c:["#ff72ad","#ffe18a","#ffffff","#c99cff"][Math.floor(Math.random()*4)]
+ }));
+ animate();
+}
+function animate(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ pieces.forEach(p=>{
+  ctx.fillStyle=p.c;
+  ctx.fillRect(p.x,p.y,p.s,p.s);
+  p.y+=p.v;
+  p.x+=Math.sin(p.y/20);
+ });
+ pieces=pieces.filter(p=>p.y<canvas.height);
+ if(pieces.length)requestAnimationFrame(animate);
+}
+</script>
+</body>
+</html>
